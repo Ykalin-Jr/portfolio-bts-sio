@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyliane NSOMBI — Portfolio BTS SIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --border: #1e1e2e;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,101,132,0.08) 0%, transparent 70%);
+    bottom: -50px; left: 100px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; max-width: 900px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 .accent { color: var(--accent); }
+  h1 .dim { color: var(--muted); }
+
+  .hero-desc {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #8b84ff; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── CHECKLIST ── */
+  #contenu {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .checklist {
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.4s ease forwards;
+  }
+
+  .check-item:hover { background: var(--surface2); }
+
+  .check-item:nth-child(1) { animation-delay: 0.05s; }
+  .check-item:nth-child(2) { animation-delay: 0.10s; }
+  .check-item:nth-child(3) { animation-delay: 0.15s; }
+  .check-item:nth-child(4) { animation-delay: 0.20s; }
+  .check-item:nth-child(5) { animation-delay: 0.25s; }
+  .check-item:nth-child(6) { animation-delay: 0.30s; }
+  .check-item:nth-child(7) { animation-delay: 0.35s; }
+  .check-item:nth-child(8) { animation-delay: 0.40s; }
+
+  .check-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+  }
+
+  .check-icon.done {
+    background: rgba(67,233,123,0.15);
+    color: var(--accent3);
+    border: 1px solid rgba(67,233,123,0.3);
+  }
+
+  .check-icon.link {
+    background: rgba(108,99,255,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(108,99,255,0.3);
+  }
+
+  .check-text {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .check-text a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .check-text a:hover { text-decoration: underline; }
+
+  /* ── COMPETENCES ── */
+  #competences { background: var(--bg); }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .comp-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .comp-card:hover { background: var(--surface2); }
+
+  .comp-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+
+  .comp-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .comp-skills {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .comp-skills li {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .comp-skills li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ── TABLEAU PDF ── */
+
+  /* ── REALIZATIONS ── */
+  #realisations { background: var(--bg); }
+
+  .real-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+  }
+
+  .real-table th {
+    text-align: left;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .real-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .real-table tr.section-row td {
+    background: var(--surface2);
+    color: var(--accent2);
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1rem;
+  }
+
+  .real-table tr:not(.section-row):hover td { background: var(--surface); }
+
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    margin: 0.1rem;
+    border-radius: 2px;
+  }
+
+  .tag-c1 { background: rgba(108,99,255,0.2); color: #a8a2ff; border: 1px solid rgba(108,99,255,0.3); }
+  .tag-c7 { background: rgba(255,101,132,0.2); color: #ff9aac; border: 1px solid rgba(255,101,132,0.3); }
+  .tag-c10 { background: rgba(255,196,0,0.15); color: #ffd24d; border: 1px solid rgba(255,196,0,0.25); }
+  .tag-c13 { background: rgba(0,212,255,0.15); color: #4dd8e8; border: 1px solid rgba(0,212,255,0.25); }
+  .tag-c16 { background: rgba(67,233,123,0.15); color: #7ef5a2; border: 1px solid rgba(67,233,123,0.25); }
+  .tag-c19 { background: rgba(255,159,64,0.15); color: #ffb84d; border: 1px solid rgba(255,159,64,0.25); }
+
+  /* ── VIDEO ── */
+  #video {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .video-placeholder {
+    border: 1px dashed var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+
+  .video-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  .footer-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    footer { padding: 1.5rem; }
+    .real-table { font-size: 0.65rem; }
+    .real-table th, .real-table td { padding: 0.6rem 0.6rem; }
+    #pdf-frame { height: 400px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">KN_PORTFOLIO</span>
+  <ul class="nav-links">
+    <li><a href="#contenu">Contenu</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#tableau">Tableau E4</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#video">Vidéo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <span class="hero-tag">BTS SIO · SISR · EFREI Paris · 2026</span>
+    <h1>
+      <span class="dim">Kyliane</span><br>
+      <span class="accent">NSOMBI</span>
+    </h1>
+    <p class="hero-desc">
+      Portfolio de réalisations professionnelles — BTS Services Informatiques<br>
+      aux Organisations. Gestion d'infrastructure, support technique,<br>
+      administration systèmes & réseaux.
+    </p>
+    <div class="hero-cta">
+      <a href="#tableau" class="btn btn-primary">↓ Tableau de synthèse</a>
+      <a href="#realisations" class="btn btn-outline">Voir les réalisations</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENU DU PORTFOLIO -->
+<section id="contenu">
+  <div class="section-label">// 01 — contenu</div>
+  <h2>Mon portfolio contient</h2>
+  <div class="checklist">
+
+    <div class="check-item">
+      <div class="check-icon link">🔗</div>
+      <span class="check-text">Lien vers le portfolio en ligne — <a href="#">vous êtes ici</a></span>
+    </div>
+
+    <div class="check-item">
+      <div class="check-icon done">✓</div>
+      <span class="check-text">Mon portfolio contient le <strong>tableau de synthèse</strong></span>
+    </div>
+
+    <div class="check-item">
+      <div class="check-icon done">✓</div>
+      <span class="check-text">Mon portfolio contient la documentation de la compétence <strong>C1</strong><br><small style="color:var(--muted)">Recenser et identifier les ressources numériques</small></span>
+    </div>
+
+    <div class="check-item">
+      <div class="check-icon done">✓</div>
+      <span class="check-text">Mon portfolio contient la documentation de la compétence <strong>C7</strong><br><small style="color:var(--muted)">Collecter, suivre et orienter des demandes</small></span>
+    </div>
+
+   <div class="check-item">
+  <div class="check-icon done">✓</div>
+  <span class="check-text">Mon portfolio contient la documentation de la compétence <strong>C11</strong><br>
+  <small style="color:var(--muted)">Référencer les services en ligne et mesurer leur visibilité</small><br>
+  <small>→ <a href="https://abdou-keita.github.io/Page-WEB/" target="_blank" rel="noopener">Voir le site créé — abdou-keita.github.io/Page-WEB</a></small></span>
+</div>
+
+
+    <div class="check-item">
+      <div class="check-icon done">✓</div>
+      <span class="check-text">Mon portfolio contient la documentation de la compétence <strong>C14</strong><br><small style="color:var(--muted)">Planifier les activités</small></span>
+    </div>
+
+    <div class="check-item">
+      <div class="check-icon done">✓</div>
+      <span class="check-text">Mon portfolio contient la documentation de la compétence <strong>C17</strong><br><small style="color:var(--muted)">Déployer un service</small></span>
+    </div>
+
+
+
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="section-label">// 02 — référentiel</div>
+  <h2>Compétences BTS SIO</h2>
+
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-number">ACTIVITÉ 1.1</div>
+      <div class="comp-title">Gérer le patrimoine informatique</div>
+      <ul class="comp-skills">
+        <li>C1 · Recenser et identifier les ressources numériques</li>
+        <li>C2 · Exploiter des référentiels, normes et standards</li>
+        <li>C3 · Mettre en place et vérifier les niveaux d'habilitation</li>
+        <li>C4 · Vérifier les conditions de continuité d'un service</li>
+        <li>C5 · Gérer des sauvegardes</li>
+        <li>C6 · Vérifier le respect des règles d'utilisation</li>
+      </ul>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">ACTIVITÉ 1.2</div>
+      <div class="comp-title">Répondre aux incidents et demandes</div>
+      <ul class="comp-skills">
+        <li>C7 · Collecter, suivre et orienter des demandes</li>
+        <li>C8 · Traiter des demandes réseau et système</li>
+        <li>C9 · Traiter des demandes concernant les applications</li>
+      </ul>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">ACTIVITÉ 1.3</div>
+      <div class="comp-title">Développer la présence en ligne</div>
+      <ul class="comp-skills">
+        <li>C10 · Valorisation de l'image de l'organisation</li>
+        <li>C11 · Référencer les services en ligne</li>
+        <li>C12 · Participer à l'évolution d'un site Web</li>
+      </ul>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">ACTIVITÉ 1.4</div>
+      <div class="comp-title">Travailler en mode projet</div>
+      <ul class="comp-skills">
+        <li>C13 · Analyser les objectifs et modalités d'un projet</li>
+        <li>C14 · Planifier les activités</li>
+        <li>C15 · Évaluer les indicateurs de suivi</li>
+      </ul>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">ACTIVITÉ 1.5</div>
+      <div class="comp-title">Mettre à disposition un service informatique</div>
+      <ul class="comp-skills">
+        <li>C16 · Réaliser les tests d'intégration et d'acceptation</li>
+        <li>C17 · Déployer un service</li>
+        <li>C18 · Accompagner les utilisateurs</li>
+      </ul>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-number">ACTIVITÉ 1.6</div>
+      <div class="comp-title">Organiser son développement professionnel</div>
+      <ul class="comp-skills">
+        <li>C19 · Mettre en place son environnement d'apprentissage</li>
+        <li>C20 · Mettre en œuvre des outils de veille</li>
+        <li>C21 · Gérer son identité professionnelle</li>
+        <li>C22 · Développer son projet professionnel</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TABLEAU DE SYNTHESE PDF -->
+<section id="tableau">
+  <div class="section-label">// 03 — épreuve E4</div>
+  <h2>Tableau de synthèse</h2>
+
+  <div class="pdf-viewer-wrap">
+    <div class="pdf-toolbar">
+      <div class="pdf-toolbar-btns">
+        <a href="tableau_synthese.xlsx" download class="pdf-btn">↓ Télécharger</a>
+        <a href="tableau_synthese.xlsx" target="_blank" class="pdf-btn">↗ Plein écran</a>
+      </div>
+    </div>
+    <iframe id="pdf-frame" src="tableau_de_synthese.xlsx#toolbar=0&navpanes=0" title="Tableau de synthèse BTS SIO"></iframe>
+  </div>
+</section>
+
+<!-- REALISATIONS -->
+<section id="realisations">
+  <div class="section-label">// 04 — réalisations</div>
+  <h2>Réalisations professionnelles</h2>
+
+  <div style="overflow-x:auto;">
+  <table class="real-table">
+    <thead>
+      <tr>
+        <th style="min-width:300px">Réalisation</th>
+        <th>Patrimoine<br><span style="color:var(--muted)">C1–C6</span></th>
+        <th>Incidents<br><span style="color:var(--muted)">C7–C9</span></th>
+        <th>Présence web<br><span style="color:var(--muted)">C10–C12</span></th>
+        <th>Projet<br><span style="color:var(--muted)">C13–C15</span></th>
+        <th>Service IT<br><span style="color:var(--muted)">C16–C18</span></th>
+        <th>Dév. pro<br><span style="color:var(--muted)">C19–C22</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="section-row"><td colspan="7">— EN COURS DE FORMATION</td></tr>
+      <tr>
+        <td>Création d'un compte LinkedIn</td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td><span class="tag tag-c19">C19</span></td>
+      </tr>
+      <tr>
+        <td>Installation et configuration d'un environnement de virtualisation (Windows / Linux)</td>
+        <td><span class="tag tag-c1">C1</span></td><td></td><td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td><span class="tag tag-c19">C19</span></td>
+      </tr>
+      <tr>
+        <td>Installation et configuration d'un serveur Windows Server (AD DS)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td><span class="tag tag-c7">C7</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Installation et configuration d'un serveur Linux (SSH, DNS, Apache…)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td><span class="tag tag-c7">C7</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Configuration d'un réseau local (VLAN, DHCP, routage)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td><span class="tag tag-c7">C7</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Déploiement d'un service GLPI (gestion des tickets + inventaire)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td><span class="tag tag-c7">C7</span></td>
+        <td></td>
+        <td><span class="tag tag-c13">C13</span></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Création d'un site web d'entreprise (hackathon)</td>
+        <td></td><td></td>
+        <td><span class="tag tag-c10">C10</span></td>
+        <td><span class="tag tag-c13">C13</span></td>
+        <td></td><td></td>
+      </tr>
+
+      <tr class="section-row"><td colspan="7">— MILIEU PROFESSIONNEL — 1ÈRE ANNÉE</td></tr>
+      <tr>
+        <td>Administration Microsoft 365 / Entra ID (comptes, groupes de sécurité)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td><span class="tag tag-c7">C7</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Support technique & optimisation du poste de travail (upgrade RAM)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td><span class="tag tag-c7">C7</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Benchmarking matériel / analyse de solutions IT (prospection)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c13">C13</span></td>
+        <td></td><td></td>
+      </tr>
+      <tr>
+        <td>Élaboration des workflows IT (onboarding / offboarding / ouverture d'établissement)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c13">C13</span></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Documentation technique (procédures, schémas réseaux, synoptiques)</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td></td><td></td>
+        <td><span class="tag tag-c13">C13</span></td>
+        <td></td>
+        <td><span class="tag tag-c19">C19</span></td>
+      </tr>
+      <tr>
+        <td>Étude de couverture Wi-Fi</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td></td><td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Inventaire et gestion des équipements réseau</td>
+        <td><span class="tag tag-c1">C1</span></td>
+        <td></td><td></td><td></td>
+        <td><span class="tag tag-c16">C16</span></td>
+        <td></td>
+      </tr>
+
+      <tr class="section-row"><td colspan="7">— MILIEU PROFESSIONNEL — 2ÈME ANNÉE (à compléter)</td></tr>
+      <tr>
+        <td style="color:var(--muted); font-style:italic">Réalisations en cours…</td>
+        <td colspan="6"></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-text">© 2026 Kyliane NSOMBI — EFREI Paris — N° candidat 20252110</span>
+  <span class="footer-badge">BTS SIO · SESSION 2026</span>
+</footer>
+
+</body>
+</html>
